@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Em Breve</title>
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .contador {
+            font-size: 50px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .texto {
+            font-size: 24px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 Em Breve</h1>
+
+    <div class="contador" id="contador">0</div>
+
+    <div class="texto">
+        🔥 <span id="interessados">0</span> pessoas já demonstraram interesse!
+    </div>
+
+    <script>
+        fetch('https://8zxwwbcr11.execute-api.us-east-2.amazonaws.com/prod/counter')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('contador').innerText = data.total_accesses;
+                document.getElementById('interessados').innerText = data.total_accesses;
+            });
+    </script>
+
+</body>
+</html>
